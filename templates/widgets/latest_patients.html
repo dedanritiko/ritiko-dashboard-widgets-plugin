@@ -1,0 +1,50 @@
+{% load static %}
+
+<div class="card">
+    <div class="card-header bg-light">
+        <h5 class="card-title mb-0">Latest Patients</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="list-group list-group-flush">
+            {% if latest_patients %}
+                {% for patient in latest_patients %}
+                    <div class="list-group-item">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar-circle bg-primary text-white mr-3">
+                                <span>{{ patient.get_full_name|slice:":1" }}</span>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">{{ patient.get_full_name }}</h6>
+                                <small class="text-muted">Added {{ patient.created_at|date:"F j, Y" }}</small>
+                            </div>
+                            <a href="{% url 'patients:patient_detail' patient.id %}" class="ml-auto btn btn-sm btn-outline-primary">
+                                View
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="list-group-item text-center text-muted py-4">
+                    <i class="fas fa-user-injured fa-2x mb-2"></i>
+                    <p>No patients found</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="card-footer text-center">
+        <a href="{% url 'patients:patient_list' %}" class="btn btn-sm btn-primary">View All Patients</a>
+    </div>
+</div>
+
+<style>
+    .avatar-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+</style>

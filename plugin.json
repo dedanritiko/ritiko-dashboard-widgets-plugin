@@ -1,0 +1,25 @@
+{
+  "author": "Ritiko Development Team",
+  "categories": [
+    "dashboard",
+    "widgets",
+    "visualization"
+  ],
+  "dependencies": [],
+  "description": "Provides various dashboard widgets including icon widgets, latest patient, latest announcement, and patient program charts",
+  "django_apps": [
+    "plugins.dashboard_widgets_plugin"
+  ],
+  "email": "dev@ritiko.com",
+  "enabled": true,
+  "name": "Dashboard Widgets Plugin",
+  "tags": [
+    "dashboard",
+    "widgets",
+    "icons",
+    "charts",
+    "visualization"
+  ],
+  "url": "https://github.com/ritiko/ritiko-py",
+  "version": "1.0.0"
+}

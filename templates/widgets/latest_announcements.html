@@ -1,0 +1,39 @@
+{% load static %}
+
+<div class="card">
+    <div class="card-header bg-light">
+        <h5 class="card-title mb-0">Latest Announcements</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="list-group list-group-flush">
+            {% if latest_announcements %}
+                {% for announcement in latest_announcements %}
+                    <div class="list-group-item">
+                        <div class="d-flex">
+                            <div class="flex-grow-1">
+                                <p class="mb-1">{{ announcement.message|truncatechars:100 }}</p>
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-muted">Posted: {{ announcement.created_at|date:"F j, Y" }}</small>
+                                    <small class="text-muted">Expires: {{ announcement.expires_on|date:"F j, Y" }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        {% if announcement.pinned %}
+                            <span class="badge badge-warning ml-2" title="Pinned announcement">
+                                <i class="fas fa-thumbtack"></i> Pinned
+                            </span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="list-group-item text-center text-muted py-4">
+                    <i class="fas fa-bullhorn fa-2x mb-2"></i>
+                    <p>No announcements found</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="card-footer text-center">
+        <a href="{% url 'announcements:list' %}" class="btn btn-sm btn-primary">View All Announcements</a>
+    </div>
+</div>

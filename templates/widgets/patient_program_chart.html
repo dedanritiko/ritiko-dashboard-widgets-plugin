@@ -1,0 +1,92 @@
+{% load static %}
+
+<div class="card">
+    <div class="card-header bg-light">
+        <h5 class="card-title mb-0">Patients by Program</h5>
+    </div>
+    <div class="card-body">
+        {% if patient_by_program %}
+            <canvas id="patientProgramChart" height="300"></canvas>
+        {% else %}
+            <div class="text-center text-muted py-4">
+                <i class="fas fa-chart-pie fa-3x mb-3"></i>
+                <p>No program data available</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if patient_by_program %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get the canvas element
+    var ctx = document.getElementById('patientProgramChart').getContext('2d');
+    
+    // Extract data from the context
+    var programLabels = [
+        {% for item in patient_by_program %}
+            "{{ item.program|default:'Unassigned'|escapejs }}",
+        {% endfor %}
+    ];
+    
+    var programCounts = [
+        {% for item in patient_by_program %}
+            {{ item.count }},
+        {% endfor %}
+    ];
+    
+    // Generate random but visually distinct colors
+    function generateColors(count) {
+        var colors = [];
+        var baseHues = [0, 60, 120, 180, 240, 300]; // Base hue values across the color wheel
+        
+        for (var i = 0; i < count; i++) {
+            var hue = baseHues[i % baseHues.length];
+            var lightness = 65; // Keep lightness consistent for better contrast
+            var saturation = 75; // Moderate saturation for professional look
+            
+            colors.push('hsl(' + hue + ', ' + saturation + '%, ' + lightness + '%)');
+        }
+        
+        return colors;
+    }
+    
+    var backgroundColors = generateColors(programLabels.length);
+    
+    // Create the chart
+    var patientProgramChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: programLabels,
+            datasets: [{
+                data: programCounts,
+                backgroundColor: backgroundColors,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            legend: {
+                position: 'right',
+                labels: {
+                    boxWidth: 12
+                }
+            },
+            tooltips: {
+                callbacks: {
+                    label: function(tooltipItem, data) {
+                        var label = data.labels[tooltipItem.index] || '';
+                        var value = data.datasets[0].data[tooltipItem.index];
+                        var total = data.datasets[0].data.reduce((a, b) => a + b, 0);
+                        var percentage = Math.round((value / total) * 100);
+                        return label + ': ' + value + ' patients (' + percentage + '%)';
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endif %}
